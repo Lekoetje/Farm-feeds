@@ -1,0 +1,1664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>BUTI'S Farm Feeds – Universal Cart</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="css/overrides.css"> 
+
+<style>
+:root{--blue:#007bff;--white:#fff;--bg:#f4f6f8;--dark:#222}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+body{background:var(--bg);color:var(--dark);line-height:1.6}
+
+:root{
+  --primary:#0d5f2a;
+  --accent:#f6b024;
+  --bg:#f9fafb;
+  --surface:#fff;
+  --text:#222;
+  --light:#e5e7eb;
+  --danger:#dc2626;
+  --radius:12px;
+  --shadow:0 4px 12px rgba(0,0,0,.08);
+  --font:'Poppins',sans-serif;
+}
+
+/* -- Fancy centered headings -- */
+h1,h2,h3{
+  text-align:center;
+  margin-left:auto;
+  margin-right:auto;
+  max-width:90%;
+  word-wrap:break-word;
+  hyphens:auto;
+  background:linear-gradient(135deg,#007bff 0%, #00c6ff 100%);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+  padding:4px 0;
+  font-weight:700;
+}
+
+/* --- sliding home gallery --- */
+.slide-wrapper{
+  position:relative;
+  max-width:900px;
+  margin:0 auto;
+  overflow:hidden;
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+}
+.slides{
+  display:flex;
+  transition:transform .5s ease;
+}
+.slides img{
+  width:100%;
+  height:200px;          /* small, home-friendly height */
+  object-fit:cover;
+  flex-shrink:0;
+}
+.nav{
+  position:absolute;
+  top:50%;
+  transform:translateY(-50%);
+  background:rgba(0,0,0,.45);
+  color:#fff;
+  border:none;
+  font-size:1.4rem;
+  padding:6px 12px;
+  cursor:pointer;
+  border-radius:50%;
+  z-index:2;
+}
+.prev{left:10px;}
+.next{right:10px;}
+.nav:hover{background:rgba(0,0,0,.65);}
+
+/* ====== FANCY SERVICES STYLING ====== */
+.services-section {
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  padding: 80px 20px;
+  text-align: center;
+}
+
+.services-section .container {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* Carousel */
+.services-carousel {
+  position: relative;
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto 60px;
+  overflow: hidden;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(0,0,0,.08);
+}
+
+.carousel-track {
+  display: flex;
+  animation: slide 66s infinite linear; /* Total duration for 11 images */
+}
+
+.carousel-track img {
+  width: 100%;
+  flex-shrink: 0;
+  height: 320px;
+  object-fit: cover;
+}
+
+@keyframes slide {
+  0%   { transform: translateX(0); }
+  9.09% { transform: translateX(-100%); }
+  18.18% { transform: translateX(-200%); }
+  27.27% { transform: translateX(-300%); }
+  36.36% { transform: translateX(-400%); }
+  45.45% { transform: translateX(-500%); }
+  54.55% { transform: translateX(-600%); }
+  63.64% { transform: translateX(-700%); }
+  72.73% { transform: translateX(-800%); }
+  81.82% { transform: translateX(-900%); }
+  90.91% { transform: translateX(-1000%); }
+  100% { transform: translateX(0); }
+}
+
+/* Cards grid */
+.services-grid {
+  display: grid;
+  gap: 30px;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  justify-items: center;
+}
+
+.service-card {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  padding: 40px 30px;
+  max-width: 320px;
+  width: 100%;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.service-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+}
+
+.service-card h3 { margin-top: 0; }
+
+.why-choose,
+.mission {
+  margin-top: 3rem;
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.why-choose ul {
+  list-style: none;
+  padding: 0;
+}
+
+.why-choose li {
+  position: relative;
+  padding-left: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.why-choose li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: #28a745;
+  font-weight: bold;
+}
+
+
+
+
+/* Cards grid */
+.services-grid {
+  display: grid;
+  gap: 30px;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  justify-items: center;
+}
+
+.service-card {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  padding: 40px 30px;
+  max-width: 320px;
+  width: 100%;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.service-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+}
+
+.service-card h3 { margin-top: 0; }
+
+.why-choose,
+.mission {
+  margin-top: 3rem;
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.why-choose ul {
+  list-style: none;
+  padding: 0;
+}
+
+.why-choose li {
+  position: relative;
+  padding-left: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.why-choose li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: #28a745;
+  font-weight: bold;
+}
+
+
+/* ====== ABOUT SECTION STYLING ====== */
+.about-section {
+  background: #fff;
+  padding: 80px 20px;
+  text-align: center;
+}
+.about-section .container {
+  max-width: 900px;
+  margin: 0 auto;
+}
+.about-grid {
+  display: grid;
+  gap: 30px;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  margin: 40px 0;
+}
+.about-card {
+  background: #fafafa;
+  border-left: 4px solid #0d5f2a;
+  padding: 30px;
+  border-radius: 12px;
+  text-align: left;
+}
+.about-card h3 { margin-top: 0; color: #0d5f2a; }
+.about-section address { font-style: normal; margin: 20px 0; line-height: 1.8; }
+.closing { font-size: 1.1rem; color: #0d5f2a; margin-top: 30px; }
+
+
+
+/* ===== MODERN REVIEWS SECTION (resized) ===== */
+#blog 
+
+#blog h2 {
+  font-size: 1.6rem;  /* was 2.2rem */
+  margin-bottom: 8px;
+  color: #0d5f2a;
+}
+
+#blog > p:first-of-type {
+  font-size: 0.95rem; /* smaller text */
+  color: #555;
+  margin-bottom: 25px;
+  max-width: 500px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Review form */
+#reviewForm {
+  max-width: 520px;
+  margin: 0 auto 40px;
+  background: #fff;
+  padding: 25px;      /* reduced padding */
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  gap: 14px;
+}
+
+#reviewForm input,
+#reviewForm textarea {
+  font-size: 0.9rem;  /* smaller inputs */
+  padding: 10px 12px;
+  border: 1px solid #dde1e7;
+  border-radius: 6px;
+}
+
+#reviewForm textarea {
+  min-height: 90px;
+}
+
+#reviewForm .btn {
+  justify-self: center;
+  padding: 10px 28px;
+  font-size: 0.9rem;
+  border-radius: 24px;
+}
+
+/* Review cards container */
+#reviewsContainer {
+  max-width: 600px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 18px; /* tighter spacing */
+}
+
+/* Individual review card */
+.review-card {
+  background: #fff;
+  border-left: 4px solid var(--primary);
+  padding: 18px 22px; /* reduced padding */
+  border-radius: 10px;
+  font-size: 0.9rem;  /* slightly smaller text */
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.review-card strong {
+  font-size: 1rem;
+}
+
+.review-card em {
+  font-size: 0.8rem;
+  margin: 2px 0 6px;
+}
+
+.review-card p {
+  margin: 0;
+  color: #333;
+  line-height: 1.4;
+}
+
+.admin-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.admin-row-main {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
+  gap: 10px;
+  align-items: center;
+}
+
+.admin-name,
+.admin-brand,
+.admin-default {
+  font-size: 0.9rem;
+}
+
+.admin-note {
+  width: 100%;
+  padding: 6px 8px;
+  font-size: 0.85rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  box-sizing: border-box;
+}
+
+
+
+
+
+
+
+
+
+@media (max-width: 600px) {
+  .admin-row-main {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+}
+
+
+
+
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+#reviewForm input,
+#reviewForm textarea {
+  width: 100%;   /* ensures same length */
+  font-size: 0.9rem;
+  padding: 10px 12px;
+  border: 1px solid #dde1e7;
+  border-radius: 6px;
+  box-sizing: border-box;
+}
+
+
+img{max-width:100%;display:block;border-radius:var(--radius)}
+section{padding:60px 6%;display:none;animation:fadeIn .4s}
+section:target{display:block}
+#home{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* ---------- HEADER – transparent, logo centred, menu far-right ---------- */
+header{
+  position:fixed;
+  top:0;
+  left:0;
+  right:0;
+  z-index:999;
+  background:rgba(0,0,0,0.25);
+  backdrop-filter:blur(6px);
+  box-shadow:0 3px 9px rgba(0,0,0,.15);
+}
+.navBar{
+  display:flex;
+  justify-content:left;   /* logo centred */
+  align-items:right;
+  position:relative;
+  padding:5px 2%;
+}
+.logo{
+  position:flex-direction;
+  left:50%;
+  transform:translateX(-20%);
+}
+.logo img{height:46px}
+nav{margin-right:fixed}      /* pushes menu to far right */
+nav ul{list-style:none;display:flex;gap:22px}
+nav a{color:#fff;font-weight:600;text-decoration:none;transition:.2s}
+nav a:hover{color:var(--accent)}
+#menuToggle{display:none;font-size:26px;cursor:pointer;color:#fff}
+
+.hero{background:url('Home.jpg') bottom center/cover;height:45vh;display:flex;flex-direction:column;justify-content:center;align-items:center;color:#fff;text-align:center}
+
+.hero h1{font-size:2.6rem;font-weight:700;text-shadow:0 2px 4px rgba(0,0,0,.4)}
+
+
+.btn{background:var(--primary);color:#fff;padding:14px 34px;border:none;border-radius:40px;font-weight:600;cursor:pointer;transition:.3s}
+
+
+
+.btn:hover{background:var(--accent);color:var(--text)}
+
+
+
+
+
+.grid{display:grid;gap:30px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.card{background:var(--surface);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);transition:.3s}
+/* metallic glass overlay that starts at the bottom edge of the image */
+.card{
+  position:relative;          /* so the overlay can stick to it */
+}
+.card::after{
+  content:'';
+  position:absolute;
+  inset:auto 0 0 0;           /* bottom edge only */
+  height:50%;                 /* how tall the fade is */
+  background:linear-gradient(
+      to bottom,
+      rgba(0,0,0,0) 0%,
+      rgba(25,25,25,0.65) 100%
+  );
+  pointer-events:none;        /* let clicks through */
+}
+
+.card:hover{transform:translateY(-4px)}
+/* keep every image at its own aspect ratio */
+.card img{
+  width:100%;
+  height:auto;
+  object-fit:contain;
+}
+
+.card-body{padding:18px}
+.badge{background:var(--accent);color:#fff;font-size:.7rem;padding:4px 8px;border-radius:4px;margin-bottom:6px;display:inline-block}
+.price{color:var(--primary);font-weight:700;font-size:1.1rem;margin:6px 0}
+
+/* ---------- QUANTITY – small circular ---------- */
+input.qty{
+  width:42px;
+  height:42px;
+  border-radius:50%;
+  border:2px solid var(--primary);
+  text-align:center;
+  font-size:.9rem;
+  line-height:1;
+}
+
+#quickCart{position:fixed;inset:0 0 0 auto;width:360px;background:var(--surface);box-shadow:-4px 0 20px rgba(0,0,0,.15);z-index:1001;padding:30px;transform:translateX(100%);transition:.4s}
+#quickCart.open{transform:none}
+#cartOverlay{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:1000;display:none}
+.cart-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.cart-item{display:flex;gap:12px;margin-bottom:14px}
+.cart-item img{width:60px;height:60px;border-radius:var(--radius);object-fit:cover}
+.cart-total{font-weight:700;margin:12px 0}
+
+/* ---------- FOOTER metallic darker ---------- */
+footer{
+  background:linear-gradient(145deg,#111,#333);
+  color:#fff;
+  padding:60px 6% 30px
+}
+.footer-grid{display:grid;gap:40px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.footer-col h4{margin-bottom:12px;font-size:1.1rem}
+.footer-col a{display:block;color:#e5e7eb;margin:6px 0;text-decoration:none}
+.footer-col.social{display:flex;flex-direction:row;gap:1rem;justify-content:center}
+.social a{font-size:22px;color:#fff}
+
+/* ---------- ADMIN STYLES ---------- */
+.admin-panel {
+  background: var(--surface);
+  padding: 20px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  margin-bottom: 20px;
+}
+
+.admin-search {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 20px;
+  border: 1px solid #ddd;
+  border-radius: var(--radius);
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 20px;
+}
+
+.admin-table th, .admin-table td {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid #eee;
+}
+
+.admin-table th {
+  background-color: var(--primary);
+  color: white;
+}
+
+.admin-table input[type="number"] {
+  width: 80px;
+  padding: 8px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.admin-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.price-change {
+  font-size: 0.8em;
+  padding: 2px 5px;
+  border-radius: 3px;
+  margin-left: 5px;
+}
+
+.price-up {
+  background-color: #ffcccc;
+  color: #cc0000;
+}
+
+.price-down {
+  background-color: #ccffcc;
+  color: #006600;
+}
+
+.admin-category {
+  margin-top: 30px;
+  padding-top: 20px;
+  border-top: 1px solid #eee;
+}
+
+
+
+/* Review Cards Styling */
+.review-card {
+  background: #fff;
+  border-left: 5px solid var(--primary);
+  padding: 25px 30px 20px 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  transition: transform 0.3s ease;
+}
+
+.review-card:hover {
+  transform: translateY(-4px);
+}
+
+.review-card strong {
+  font-size: 1.1rem;
+  color: #222;
+  display: block;
+}
+
+.review-card em {
+  font-size: 0.9rem;
+  color: #666;
+  display: block;
+  margin: 3px 0 10px;
+}
+
+.review-card p {
+  margin: 0;
+  color: #333;
+  line-height: 1.6;
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+  #reviewForm {
+    padding: 20px 15px;
+    gap: 12px;
+  }
+  
+  .review-card {
+    padding: 18px 15px;
+    font-size: 0.95rem;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+@media(max-width:768px){
+  nav ul{display:none;flex-direction:column;position:absolute;right:6%;top:56px;background:rgba(20,20,20,.9);padding:10px 18px;border-radius:var(--radius);box-shadow:var(--shadow)}
+  nav ul.show{display:flex}
+  #menuToggle{display:block}
+  .hero h1{font-size:4rem}
+  
+  .admin-table {
+    font-size: 0.8em;
+  }
+  
+  .admin-table input[type="number"] {
+    width: 60px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="navBar">
+    <a href="#home" class="logo">
+      <img src="logo/Logo.png" alt="BUTI'S FARM FEEDS">
+    </a>
+    <span id="menuToggle">&#9776;</span>
+    <nav>
+      <ul id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#feeds">Feeds</a></li>
+        <li><a href="#meds">Medication</a></li>
+        <li><a href="#seeds">Seeds</a></li>
+        <li><a href="#about">About&nbsp;Us</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#blog">Reviews</a></li>
+        <li><a href="#cart">Cart<span id="cartBadge" style="margin-left:4px;background:var(--accent);color:#fff;padding:2px 6px;border-radius:50%;font-size:.7rem">0</span></a></li>
+        <li><a href="#admin">Admin</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<!-- QUICK CART -->
+<div id="cartOverlay" onclick="toggleCart(false)"></div>
+<aside id="quickCart">
+  <div class="cart-header">
+    <h3>Your Cart</h3>
+    <button onclick="toggleCart(false)" style="background:none;border:none;font-size:24px;cursor:pointer">&times;</button>
+  </div>
+  <div id="quickCartItems">Loading…</div>
+  <div class="cart-total" id="quickCartTotal">Total: 0 LSL</div>
+  <a href="#cart" class="btn" style="width:100%;margin-top:10px" onclick="toggleCart(false)">Review Full Cart</a>
+</aside>
+
+<!-- HOME -->
+
+
+<section id="home">
+  <div class="hero">
+    <h1>   </h1>
+    <a href="#feeds" class="btn">Explore Products</a>
+  </div>
+</section>
+
+
+
+<!-- ===== AUTO-SLIDING HOME GALLERY ===== -->
+<section id="gallery" style="padding:30px 6%;background:#fff">
+  <h2>Gallery</h2>
+
+  <!-- wrapper keeps the aspect ratio small -->
+  <div class="slide-wrapper">
+    <div class="slides">
+      <img src="Gallery/1.jpg" alt="Gallery 1">
+      <img src="Gallery/2.jpg" alt="Gallery 2">
+      <img src="Gallery/3.jpg" alt="Gallery 3">
+      <!-- add or remove <img> tags as needed -->
+    </div>
+    <button class="nav prev" aria-label="Previous">&#10094;</button>
+    <button class="nav next" aria-label="Next">&#10095;</button>
+  </div>
+</section>
+
+<section id="feeds">
+  <h2>LIVESTOCK FEEDS</h2>
+  <div class="grid">
+    <a href="#pig-feeds" class="card"><img src="img/Pig.jpg" alt="Pig"><div class="card-body"><span class="badge">High Protein</span><h3>Pig Feeds</h3><p>Starter, Grower & Finisher rations for optimal weight gain.</p></div></a>
+    <a href="#poultry-feeds" class="card"><img src="img/Chicken.jpg" alt="Poultry"><div class="card-body"><span class="badge">Layer & Broiler</span><h3>Poultry Feeds</h3><p>Balanced nutrition for layers, broilers and pullets.</p></div></a>
+    <a href="#sheep-goats-feeds" class="card"><img src="img/Sheepandgoats.jpg" alt="Sheep & Goats"><div class="card-body"><span class="badge">Pasture Boost</span><h3>Sheep & Goat Feeds</h3><p>Specially formulated for wool & meat production.</p></div></a>
+    <a href="#cow-feeds" class="card"><img src="img/Cow.jpg" alt="Cow"><div class="card-body"><span class="badge">Dairy & Beef</span><h3>Cow Feeds</h3><p>Maximize milk yield and daily weight gain.</p></div></a>
+  </div>
+</section>
+
+<!-- PIG FEEDS LANDING -->
+<section id="pig-feeds">
+  <h2>BRANDS</h2>
+  <div class="grid">
+    <a href="#itau-pig-feeds" class="card"><img src="img2/Itau.jpg" alt="Itau"><div class="card-body"><h3>Itau</h3></div></a>
+    <a href="#nutri-pig-feeds" class="card"><img src="img2/Nutri.jpeg" alt="Nutri"><div class="card-body"><h3>Nutri</h3></div></a>
+    <a href="#makholo-pig-feeds" class="card"><img src="img2/Makhulo.jpg" alt="Makholo"><div class="card-body"><h3>Makholo</h3></div></a>
+    <a href="#meadow-pig-feeds" class="card"><img src="img2/Meadow.jpg" alt="Meadow"><div class="card-body"><h3>Meadow</h3></div></a>
+  </div>
+</section>
+
+<!-- POULTRY FEEDS LANDING -->
+<section id="poultry-feeds">
+  <h2>BRANDS</h2>
+  <div class="grid">
+    <a href="#itau-poultry-feeds" class="card"><img src="img2/Itau.jpg" alt="Itau"><div class="card-body"><h3>Itau</h3></div></a>
+    <a href="#nutri-poultry-feeds" class="card"><img src="img2/Nutri.jpeg" alt="Nutri"><div class="card-body"><h3>Nutri</h3></div></a>
+    <a href="#makholo-poultry-feeds" class="card"><img src="img2/Makhulo.jpg" alt="Makholo"><div class="card-body"><h3>Makholo</h3></div></a>
+    <a href="#meadow-poultry-feeds" class="card"><img src="img2/Meadow.jpg" alt="Meadow"><div class="card-body"><h3>Meadow</h3></div></a>
+  </div>
+</section>
+
+<!-- SHEEP & GOATS LANDING -->
+<section id="sheep-goats-feeds">
+  <h2>BRANDS</h2>
+  <div class="grid">
+    <a href="#itau-sheep-goats-feeds" class="card"><img src="img2/Itau.jpg" alt="Itau"><div class="card-body"><h3>Itau</h3></div></a>
+  </div>
+</section>
+
+<!-- COW FEEDS LANDING -->
+<section id="cow-feeds">
+  <h2>BRANDS</h2>
+  <div class="grid">
+    <a href="#itau-cow-feeds" class="card"><img src="img2/Itau.jpg" alt="Itau"><div class="card-body"><h3>Itau</h3></div></a>
+  </div>
+</section>
+
+<!-- ITAU PIG FEEDS -->
+<section id="itau-pig-feeds">
+  <h2>ITAU-ADD TO CART</h2>
+  <div class="grid">
+    <div class="feed-card card"><img src="feeds/pigstarter.jpg" alt="Itau Pig Starter"><div class="card-body"><h3>Itau Pig Starter</h3><div class="price">195 LSL / 50 kg</div><input type="number" min="0" value="0" data-name="Itau Pig Starter" data-price="195" data-unit="50 kg" data-unit="50 kg" class="qty"></div></div>
+    <div class="feed-card card"><img src="feeds/piggrower.jpg" alt="Itau Pig Grower"><div class="card-body"><h3>Itau Pig Grower</h3><div class="price">190 LSL / 50 kg</div><input type="number" min="0" value="0" data-name="Itau Pig Grower" data-price="190" data-unit="50 kg" data-unit="50 kg" class="qty"></div></div>
+    <div class="feed-card card"><img src="feeds/pigfinisher.jpg" alt="Itau Pig Finisher"><div class="card-body"><h3>Itau Pig Finisher</h3><div class="price">185 LSL / 50 kg</div><input type="number" min="0" value="0" data-name="Itau Pig Finisher" data-price="185" data-unit="50 kg" data-unit="50 kg" class="qty"></div></div>
+    <div class="feed-card card"><img src="feeds/piglactating.jpg" alt="Itau Pig Lactating"><div class="card-body"><h3>Itau Pig Lactating</h3><div class="price">200 LSL / 50 kg</div><input type="number" min="0" value="0" data-name="Itau Pig Lactating" data-price="200" data-unit="50 kg" data-unit="50 kg" class="qty"></div></div>
+  </div>
+  <button class="btn add-to-cart-btn" style="display:block;margin:30px auto">Add Selected Items to Cart</button>
+</section>
+
+<!-- NUTRI PIG FEEDS -->
+<section id="nutri-pig-feeds">
+  <h2>NURTY-ADD TO CARTt</h2>
+  <div class="grid">
+    <div class="feed-card card"><img src="feeds/Npiggrowe.jpg" alt="Nutri Pig Grower"><div class="card-body"><h3>Nutri Pig Grower</h3><div class="price">190 LSL / 50 kg</div><input type="number" min="0" value="0" data-name="Nutri Pig Grower" data-price="190" data-unit="50 kg" data-unit="50 kg" class="qty"></div></div>
+  </div>
+  <button class="btn add-to-cart-btn" style="display:block;margin:30px auto">Add Selected Items to Cart</button>
+</section>
+
+<!-- MAKHULO PIG FEEDS -->
+<section id="makholo-pig-feeds">
+  <h2>MAKHULO-ADD TO CART</h2>
+  <div class="grid">
+    <div class="feed-card card"><img src="feeds/Mpiggrowe.jpg" alt="Makholo Pig Grower"><div class="card-body"><h3>Makholo Pig Grower</h3><div class="price">190 LSL / 50 kg</div><input type="number" min="0" value="0" data-name="Makholo Pig Grower" data-price="190" data-unit="50 kg" data-unit="50 kg" class="qty"></div></div>
+  </div>
+  <button class="btn add-to-cart-btn" style="display:block;margin:30px auto">Add Selected Items to Cart</button>
+</section>
+
+<!-- MEADOW PIG FEEDS -->
+<section id="meadow-pig-feeds">
+  <h2>MEADOW-ADD TO CART</h2>
+  <div class="grid">
+    <div class="feed-card card"><img src="feeds/Mpiggrower.jpg" alt="Meadow Pig Grower"><div class="card-body"><h3>Meadow Pig Grower</h3><div class="price">190 LSL / 50 kg</div><input type="number" min="0" value="0" data-name="Meadow Pig Grower" data-price="190" data-unit="50 kg" data-unit="50 kg" class="qty"></div></div>
+  </div>
+  <button class="btn add-to-cart-btn" style="display:block;margin:30px auto">Add Selected Items to Cart</button>
+</section>
+
+<!-- ITAU BROILER FEEDS -->
+<section id="itau-poultry-feeds">
+  <h2>ITAU BROILERS-ADD TO CART</h2>
+  <div class="grid">
+    <div class="feed-card card"><img src="feeds/starter.jpg" alt="Itau Poultry Starter Meal"><div class="card-body"><h3>Itau Poultry Starter Meal</h3><div class="price">150 LSL / 50 kg</div><input type="number" min="0" value="0" data-name="Itau Poultry Starter Meal" data-price="150" data-unit="50 kg" data-unit="50 kg" class="qty"></div></div>
+    <div class="feed-card card"><img src="feeds/grower.jpg" alt="Itau Poultry Grower Meal"><div class="card-body"><h3>Itau Poultry Grower Meal</h3><div class="price">145 LSL / 50 kg</div><input type="number" min="0" value="0" data-name="Itau Poultry Grower Meal" data-price="145" data-unit="50 kg" data-unit="50 kg" class="qty"></div></div>
+    <div class="feed-card card"><img src="feeds/finisher.jpg" alt="Itau Poultry Finisher Meal"><div class="card-body"><h3>Itau Poultry Finisher Meal</h3><div class="price">140 LSL / 50 kg</div><input type="number" min="0" value="0" data-name="Itau Poultry Finisher Meal" data-price="140" data-unit="50 kg" data-unit="50 kg" class="qty"></div></div>
+  </div>
+  <button class="btn add-to-cart-btn" style="display:block;margin:30px auto">Add Selected Items to Cart</button>
+</section>
+
+<!-- NUTRI BROILER FEEDS -->
+<section id="nutri-poultry-feeds">
+  <h2>NUTRI BROILER–ADD TO CART</h2>
+  <div class="grid">
+    <div class="feed-card card"><img src="feeds/Nstarter.jpg" alt="Nutri Poultry Starter Meal"><div class="card-body"><h3>Nutri Poultry Starter Meal</h3><div class="price">150 LSL / 50 kg</div><input type="number" min="0" value="0" data-name="Nutri Poultry Starter Meal" data-price="150" data-unit="50 kg" data-unit="50 kg" class="qty"></div></div>
+    <div class="feed-card card"><img src="https://via.placeholder.com/400x250/28a745/fff?text=Nutri+Poultry+Grower+Meal" alt="Nutri Poultry Grower Meal"><div class="card-body"><h3>Nutri Poultry Grower Meal</h3><div class="price">145 LSL / 50 kg</div><input type="number" min="0" value="0" data-name="Nutri Poultry Grower Meal" data-price="145" data-unit="50 kg" data-unit="50 kg" class="qty"></div></div>
+    <div class="feed-card card"><img src="feeds/Nfinisher.jpg"><div class="card-body"><h3>Nutri Poultry Finisher Meal</h3><div class="price">140 LSL / 50 kg</div><input type="number" min="0" value="0" data-name="Nutri Poultry Finisher Meal" data-price="140" data-unit="50 kg" data-unit="50 kg" class="qty"></div></div>
+  </div>
+  <button class="btn add-to-cart-btn" style="display:block;margin:30px auto">Add Selected Items to Cart</button>
+</section>
+
+<!-- MAKHULO BROILER FEEDS -->
+<section id="makholo-poultry-feeds">
+  <h2>MAKHULO BROILER–ADD TO CARTt</h2>
+  <div class="grid">
+    <div class="feed-card card"><img src="feeds/Makhulostarter.jpg" alt="Makholo Poultry Starter Meal"><div class="card-body"><h3>Makholo Poultry Starter Meal</h3><div class="price">150 LSL / 50 kg</div><input type="number" min="0" value="0" data-name="Makholo Poultry Starter Meal" data-price="150" data-unit="50 kg" data-unit="50 kg" class="qty"></div></div>
+    <div class="feed-card card"><img src="https://via.placeholder.com/400x250/ffc107/000?text=Makholo+Poultry+Grower+Meal" alt="Makholo Poultry Grower Meal"><div class="card-body"><h3>Makholo Poultry Grower Meal</h3><div class="price">145 LSL / 50 kg</div><input type="number" min="0" value="0" data-name="Makholo Poultry Grower Meal" data-price="145" data-unit="50 kg" data-unit="50 kg" class="qty"></div></div>
+    <div class="feed-card card"><img src="https://via.placeholder.com/400x250/ffc107/000?text=Makholo+Poultry+Finisher+Meal" alt="Makholo Poultry Finisher Meal"><div class="card-body"><h3>Makholo Poultry Finisher Meal</h3><div class="price">140 LSL / 50 kg</div><input type="number" min="0" value="0" data-name="Makholo Poultry Finisher Meal" data-price="140" data-unit="50 kg" data-unit="50 kg" class="qty"></div></div>
+  </div>
+  <button class="btn add-to-cart-btn" style="display:block;margin:30px auto">Add Selected Items to Cart</button>
+</section>
+
+<!-- MEADOW BROILER FEEDS -->
+<section id="meadow-poultry-feeds">
+  <h2>MEADOW BROILER–ADD TO CARTt</h2>
+  <div class="grid">
+    <div class="feed-card card"><img src="https://via.placeholder.com/400x250/ff6347/000?text=Meadow+Poultry+Starter+Crumbles" alt="Meadow Poultry Starter Crumbles"><div class="card-body"><h3>Meadow Poultry Starter Crumbles</h3><div class="price">150 LSL / 50 kg</div><input type="number" min="0" value="0" data-name="Meadow Poultry Starter Crumbles" data-price="150" data-unit="50 kg" data-unit="50 kg" class="qty"></div></div>
+    <div class="feed-card card"><img src="feeds/Mwg.jpg" alt="Meadow Poultry Grower Crumbles"><div class="card-body"><h3>Meadow Poultry Grower Crumbles</h3><div class="price">145 LSL / 50 kg</div><input type="number" min="0" value="0" data-name="Meadow Poultry Grower Crumbles" data-price="145" data-unit="50 kg" data-unit="50 kg" class="qty"></div></div>
+    <div class="feed-card card"><img src="https://via.placeholder.com/400x250/ff6347/000?text=Meadow+Poultry+Finisher+Crumbles" alt="Meadow Poultry Finisher Crumbles"><div class="card-body"><h3>Meadow Poultry Finisher Crumbles</h3><div class="price">140 LSL / 50 kg</div><input type="number" min="0" value="0" data-name="Meadow Poultry Finisher Crumbles" data-price="140" data-unit="50 kg" data-unit="50 kg" class="qty"></div></div>
+  </div>
+  <button class="btn add-to-cart-btn" style="display:block;margin:30px auto">Add Selected Items to Cart</button>
+</section>
+
+<!-- ITAU SHEEP & GOAT FEEDS -->
+<section id="itau-sheep-goats-feeds">
+  <h2>ADD TO CART</h2>
+  <div class="grid">
+    <div class="feed-card card"><img src="feeds/sheep.jpg" alt="Itau Sheep Pullets"><div class="card-body"><h3>Itau Sheep Pullets</h3><div class="price">165 LSL / 50 kg</div><input type="number" min="0" value="0" data-name="Itau Sheep Pullets" data-price="165" data-unit="50 kg" data-unit="50 kg" class="qty"></div></div>
+  </div>
+  <button class="btn add-to-cart-btn" style="display:block;margin:30px auto">Add Selected Items to Cart</button>
+</section>
+
+<!-- ITAU COW FEEDS -->
+<section id="itau-cow-feeds">
+  <h2>ADD TO CART</h2>
+  <div class="grid">
+    <div class="feed-card card"><img src="feeds/beef.jpg" alt="Itau Dairy Meal"><div class="card-body"><h3>Itau Dairy Meal</h3><div class="price">210 LSL / 50 kg</div><input type="number" min="0" value="0" data-name="Itau Dairy Meal" data-price="210" data-unit="50 kg" data-unit="50 kg" class="qty"></div></div>
+  </div>
+  <button class="btn add-to-cart-btn" style="display:block;margin:30px auto">Add Selected Items to Cart</button>
+</section>
+
+<!-- CART / REVIEW -->
+<section id="cart">
+  <h2>Review Your Cart</h2>
+  <div class="card" style="max-width:600px;margin:0 auto;padding:30px">
+    <div id="cartItems">Your cart is empty.</div>
+    <div id="cartTotal" style="font-weight:700;font-size:1.2em;margin:15px 0">Total: 0 LSL</div>
+    <button id="sendWhatsApp" class="btn"><i class="fab fa-whatsapp"></i> Send Order via WhatsApp</button>
+    <button id="clearCart" class="btn" style="margin-left:10px;background:var(--danger)">Clear Cart</button>
+  </div>
+</section>
+
+
+
+<!-- BLOG / CLIENT REVIEW -->
+<section id="blog">
+  <h2>REVIEWS & FARMING TIPS</h2>
+
+  <!-- Review Form -->
+  <div style="max-width:600px;margin:0 auto 40px;background:#fff;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.08);padding:25px">
+    <h3 style="margin-bottom:15px">Leave a Review</h3>
+    
+    <form id="reviewForm">
+  <input type="text" id="revName" placeholder="Name" required>
+  <input type="text" id="revSurname" placeholder="Surname" required>
+  <input type="tel" id="revPhone" placeholder="Phone Number" required>
+  <input type="email" id="revEmail" placeholder="Email Address" required>
+  <textarea id="revDesc" rows="4" placeholder="Tell us about your experience…" required></textarea>
+  <button type="submit" class="btn" style="width:100%;margin-top:10px">
+    <i class="fas fa-paper-plane"></i> Send Review
+  </button>
+</form>
+    
+    
+    
+  </div>
+
+  <!-- Review Display Section -->
+  <div id="reviewsContainer" style="
+    max-width: 800px;
+    margin: 40px auto 0;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    padding: 0 20px;
+    box-sizing: border-box;
+  ">
+    <!-- Sample reviews will appear here -->
+  </div>
+</section>
+
+
+
+
+
+<!-- ====== ABOUT SECTION (new) ====== -->
+<section id="about" class="about-section">
+  <div class="container">
+
+    <h1>Welcome to BUTI'S Farm Feeds</h1>
+    <h2>Your Trusted Partner in Quality Animal Nutrition</h2>
+
+    <p class="intro">
+      Since 2008, <strong>BUTI'S Farm Feeds</strong> has been proudly serving the agricultural community of Lesotho from our headquarters in <em>Lithobaneng, Ha-Tlelai, Maseru</em>.  
+      As a certified supplier recognised by the <strong>Lesotho Bureau of Standards</strong>, we have built our reputation on delivering premium-quality farm feeds that support the growth and health of livestock across the kingdom.
+    </p>
+
+    <div class="about-grid">
+      <div class="about-card">
+        <h3>About Us</h3>
+        <p>
+          BUTI'S Farm Feeds stands as a local leader in the supply of reputable brands of farm feeds throughout Lesotho.  
+          With over 15 years of experience, we understand the unique nutritional needs of livestock in our mountainous terrain and variable climate conditions.  
+          Every product we supply meets the highest quality and safety standards.
+        </p>
+      </div>
+
+      <div class="about-card">
+        <h3>Our Mission</h3>
+        <p>
+          To empower Basotho farmers with high-quality, nutritious animal feeds that enhance livestock productivity, support agricultural sustainability, and contribute to food security in Lesotho.
+        </p>
+      </div>
+
+      <div class="about-card">
+        <h3>Why Choose BUTI'S Farm Feeds?</h3>
+        <ul>
+          <li><strong>Quality Assurance</strong> – All products certified by the Lesotho Bureau of Standards.</li>
+          <li><strong>Local Expertise</strong> – Feeds tailored for Lesotho’s breeds and climate.</li>
+          <li><strong>Trusted Relationships</strong> – Serving farmers since 2008 with reliability and trust.</li>
+          <li><strong>Comprehensive Range</strong> – Feeds for dairy cows, poultry, pigs and general livestock.</li>
+          <li><strong>Community Focus</strong> – A proudly Basotho company supporting local agriculture.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>Our Products</h3>
+    <p class="products">
+      We specialise in high-quality feeds for:<br>
+      Dairy cattle (Jersey, Friesian, Brown Swiss), poultry farming, pig farming, and general livestock nutrition.
+    </p>
+
+    <h3>Contact Information</h3>
+    <address>
+      <strong>Location:</strong> Lithobaneng, Ha-Tlelai, Maseru, Lesotho<br>
+      <strong>Phone:</strong> <a href="tel:+26628311862">+266 2831 1862</a><br>
+      <strong>Email:</strong> <a href="mailto:info@butisfarmfeeds.co.ls">info@butisfarmfeeds.co.ls</a><br>
+      <strong>Established:</strong> 2008<br>
+      <strong>Certification:</strong> Lesotho Bureau of Standards Certified
+    </address>
+
+    <p class="closing">
+      <em>Supporting Basotho farmers, one feed at a time.</em>
+    </p>
+
+  </div>
+</section>
+<!-- ====== END ABOUT SECTION ====== -->
+
+
+
+
+
+<!-- ====== OUR SERVICES (full) ====== -->
+<section id="services" class="services-section">
+  <div class="container">
+
+    <!-- -image carousel -->
+    <div class="services-carousel">
+      <div class="carousel-track">
+        <img src="gall/11.jpg" alt="11">
+        <img src="gall/1.jpg" alt="1">
+        <img src="gall/2.jpg" alt="2">
+        <img src="gall/3.jpg" alt="3">
+        <img src="gall/4.jpg" alt="4">
+        <img src="gall/5.jpg" alt="5">
+        <img src="gall/6.jpg" alt="6">
+        <img src="gall/7.jpg" alt="7">
+        <img src="gall/8.jpg" alt="8s">
+        <img src="gall/9.jpg" alt="9">
+        <img src="gall/10.jpg" alt="10">
+        
+      </div>
+    </div>
+
+    <!-- Services cards -->
+    <h2>Our Services</h2>
+    <div class="services-grid">
+      <article class="service-card">
+        <h3>Premium Animal Feeds</h3>
+        <p>High-quality livestock nutrition for cattle, sheep, goats, and poultry. Scientifically formulated feeds for optimal growth and health. Specialized feeds for different life stages and production needs.</p>
+      </article>
+
+      <article class="service-card">
+        <h3>Veterinary Medications & Health Solutions</h3>
+        <p>Essential animal health products and treatments. Preventive care solutions to keep your livestock healthy. Expert guidance on proper medication administration.</p>
+      </article>
+
+      <article class="service-card">
+        <h3>Superior Seeds & Planting Materials</h3>
+        <p>High-yield crop varieties suited to Lesotho's climate. Vegetable, grain, and forage seeds. Quality-tested seeds for maximum germination rates.</p>
+      </article>
+
+      <article class="service-card">
+        <h3>Complete Agricultural Supplies</h3>
+        <p>Farm equipment and tools, fertilizers, irrigation solutions, and every accessory required for a successful farming operation.</p>
+      </article>
+    </div>
+
+    <!-- Why choose us -->
+    <div class="why-choose">
+      <h3>Why Choose Butis Farm Feeds?</h3>
+      <ul>
+        <li><strong>Comprehensive Solutions</strong> – One-stop shop for all your agricultural needs.</li>
+        <li><strong>Local Expertise</strong> – Deep understanding of Lesotho's farming conditions.</li>
+        <li><strong>Quality Guaranteed</strong> – Only the highest quality products that deliver results.</li>
+        <li><strong>Farmer-Focused</strong> – Supporting the agricultural community's growth and prosperity.</li>
+        <li><strong>Reliable Supply</strong> – Consistent availability of essential farming materials.</li>
+      </ul>
+    </div>
+
+    <div class="mission">
+      <h3>Our Mission</h3>
+      <p>Empowering Lesotho's farmers with quality products, expert knowledge, and reliable service to build a stronger, more prosperous agricultural sector.</p>
+    </div>
+
+  </div>
+</section>
+<!-- ====== END SERVICES ====== -->
+
+
+
+
+<!-- ADMIN SECTION -->
+<section id="admin">
+  <h2>Admin Panel</h2>
+  <p id="adminHint">Click anywhere on this page to open the Admin Login.</p>
+</section>
+
+<section id="admin-panel" style="display:none;">
+  <h2>Admin – Edit Prices & Notes</h2>
+  
+  <div class="admin-panel">
+    <input type="text" id="adminSearch" class="admin-search" placeholder="Search products..." onkeyup="filterProducts()">
+    
+    <div class="admin-actions">
+      <button class="btn" onclick="saveAdmin()">Save All Changes</button>
+      <button class="btn" style="background:#28a745" onclick="exportPrices()">Export Prices</button>
+      <button class="btn" style="background:var(--danger)" onclick="logoutAdmin()">Logout</button>
+    </div>
+    
+    <div id="adminGroups"></div>
+  </div>
+</section>
+
+<!-- Login Modal -->
+<div id="loginModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:2000;align-items:center;justify-content:center">
+  <div style="background:#fff;border-radius:var(--radius);padding:30px 40px;width:90%;max-width:320px">
+    <h3>Admin Login</h3>
+    <input id="adminUser" type="text" placeholder="Username" style="width:100%;margin:8px 0;padding:8px;border:1px solid #ccc;border-radius:6px">
+    <input id="adminPass" type="password" placeholder="Password" style="width:100%;margin:8px 0;padding:8px;border:1px solid #ccc;border-radius:6px">
+    <button class="btn" style="width:100%" onclick="checkLogin()">Log In</button>
+    <p id="loginMsg" style="color:var(--danger);margin-top:10px"></p>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-col">
+      <h4>BUTI'S Farm Feeds</h4>
+      <p>Quality feeds, seeds & medication since 2008, certified by Lesotho Bureau of Standards.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <a href="#feeds">Shop Feeds</a>
+      <a href="#services">Our Services</a>
+      <a href="#about">About Us</a>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <p>Lithobaneng | Ha-Tlelai | Maseru</p>
+      <p>+266 2234 5678</p>
+      <p>orders@butisfarmfeeds.co.ls</p>
+    </div>
+    
+    <div class="footer-col social">
+  <a href="https://facebook.com/butisfarmfeeds">
+    <img src="logo/Fb.png" alt="Facebook" width="30" height="30">
+  </a>
+  <a href="https://instagram.com/butisfarmfeeds">
+    <img src="logo/In.png" alt="Instagram" width="30" height="30">
+  </a>
+  <a href="https://wa.me/26612345678">
+    <img src="logo/W.png" alt="WhatsApp" width="30" height="30">
+  </a>
+</div>
+
+
+
+    
+    
+
+  </div>
+  <p style="text-align:center;margin-top:30px">&copy; 2025 BUTI'S FARM FEEDS</p>
+</footer>
+
+
+
+
+<script>
+    
+    
+    
+    
+    
+    
+/* ---------- Mobile Menu ---------- */
+document.getElementById('menuToggle').addEventListener('click', () => {
+  document.getElementById('navLinks').classList.toggle('show');
+});
+document.querySelectorAll('#navLinks a').forEach(link => {
+  link.addEventListener('click', () => {
+    document.getElementById('navLinks').classList.remove('show');
+    toggleCart(false);
+  });
+});
+
+/* ---------- Cart Logic ---------- */
+let cart = JSON.parse(localStorage.getItem('cart')) || [];
+const livePrices = JSON.parse(localStorage.getItem('livePrices')) || {};
+function saveCart() { localStorage.setItem('cart', JSON.stringify(cart)); }
+
+function updateCartBadge(){
+  const qty = cart.reduce((a,b)=>a+b.qty,0);
+  document.getElementById('cartBadge').textContent = qty || 0;
+}
+
+function toggleCart(show){
+  document.getElementById('quickCart').classList.toggle('open',show);
+  document.getElementById('cartOverlay').style.display = show ? 'block' : 'none';
+  if(show) renderQuickCart();
+}
+
+function renderQuickCart(){
+  const container = document.getElementById('quickCartItems');
+  const totalEl = document.getElementById('quickCartTotal');
+  if(!cart.length){ container.innerHTML='Empty'; totalEl.textContent='Total: 0 LSL'; return; }
+  container.innerHTML='';
+  let total=0;
+  cart.forEach((item,idx)=>{
+    const div=document.createElement('div');
+    div.className='cart-item';
+    div.innerHTML=`
+      <img src="https://via.placeholder.com/60" alt="">
+      <div>
+        <strong>${item.name}</strong><br>
+        ${item.qty} × ${item.price} LSL
+      </div>
+    `;
+    container.appendChild(div);
+    total+=item.qty*item.price;
+  });
+  totalEl.textContent=`Total: ${total} LSL`;
+}
+
+function addToCartFromInputs() {
+  document.querySelectorAll('.qty').forEach(input => {
+    const qty = parseInt(input.value);
+    if (qty > 0) {
+      const name = input.dataset.name;
+      const price = livePrices[name] ?? parseFloat(input.dataset.price);
+      const found = cart.find(i => i.name === name);
+      found ? found.qty += qty : cart.push({ name, price, qty });
+      input.value = 0;
+    }
+  });
+  saveCart();
+  updateCartBadge();
+  location.hash = '#cart';
+}
+
+function renderCart() {
+  const container = document.getElementById('cartItems');
+  const totalEl = document.getElementById('cartTotal');
+  if (!cart.length) { container.innerHTML = 'Your cart is empty.'; totalEl.textContent = 'Total: 0 LSL'; return; }
+  container.innerHTML = '';
+  let total = 0;
+  cart.forEach((item, idx) => {
+    const div = document.createElement('div');
+    div.className='review-item';
+    div.innerHTML = `${item.qty} × ${item.name} @ ${item.price} LSL = ${item.qty * item.price} LSL
+      <button onclick="removeFromCart(${idx})" style="margin-left:10px;background:var(--danger);color:#fff;border:none;border-radius:4px;padding:2px 6px">Remove</button>`;
+    container.appendChild(div);
+    total += item.qty * item.price;
+  });
+  totalEl.textContent = `Total: ${total} LSL`;
+}
+function removeFromCart(index) { cart.splice(index, 1); saveCart(); renderCart(); renderQuickCart(); updateCartBadge(); }
+function clearCart() { cart = []; localStorage.removeItem('cart'); renderCart(); renderQuickCart(); updateCartBadge(); }
+
+document.getElementById('sendWhatsApp').addEventListener('click', () => {
+  if (!cart.length) { alert('Please add at least one item.'); return; }
+  let text = 'Order from BUTI\'S Farm Feeds:\n';
+  let total = 0;
+  cart.forEach(i => { text += `${i.qty} × ${i.name} @ ${i.price} LSL = ${i.qty * i.price} LSL\n`; total += i.qty * i.price; });
+  text += `\nTotal: ${total} LSL`;
+  window.open(`https://wa.me/26612345678?text=${encodeURIComponent(text)}`, '_blank');
+});
+document.getElementById('clearCart').addEventListener('click', clearCart);
+
+
+
+
+// Reviews functionality
+let reviews = JSON.parse(localStorage.getItem('reviews')) || [];
+
+// Initialize with sample reviews if empty
+if (reviews.length === 0) {
+  reviews = [
+    {
+      name: "John Doe",
+      phone: "+266 1234 5678",
+      email: "john@example.com",
+      desc: "Great quality feeds! My livestock has never been healthier."
+    },
+    {
+      name: "Mary Smith",
+      phone: "+266 8765 4321",
+      email: "mary@example.com",
+      desc: "Excellent customer service and fast delivery. Highly recommend!"
+    }
+  ];
+  localStorage.setItem('reviews', JSON.stringify(reviews));
+}
+
+function renderReviews() {
+  const container = document.getElementById('reviewsContainer');
+  if (!container) return;
+  
+  container.innerHTML = '';
+  
+  reviews.forEach(r => {
+    const div = document.createElement('div');
+    div.className = 'review-card';
+    div.innerHTML = `
+      <strong>${r.name}</strong>
+      <em>${r.phone} | ${r.email}</em>
+      <p>${r.desc}</p>
+    `;
+    container.appendChild(div);
+  });
+}
+
+// Review form submission
+document.getElementById('reviewForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  
+  const name = document.getElementById('revName').value;
+  const surname = document.getElementById('revSurname').value;
+  const phone = document.getElementById('revPhone').value;
+  const email = document.getElementById('revEmail').value;
+  const desc = document.getElementById('revDesc').value;
+  
+  const review = {
+    name: `${name} ${surname}`,
+    phone: phone,
+    email: email,
+    desc: desc
+  };
+  
+  reviews.unshift(review);
+  localStorage.setItem('reviews', JSON.stringify(reviews));
+  
+  this.reset();
+  renderReviews();
+  alert('Thank you for your review!');
+});
+
+/* ---------- Init ---------- */
+window.addEventListener('hashchange', () => { if (location.hash === '#cart') renderCart(); });
+window.addEventListener('load', () => { renderReviews(); renderCart(); updateCartBadge(); });
+
+
+document.addEventListener('click', e => {
+  if (e.target.classList.contains('add-to-cart-btn')) addToCartFromInputs();
+});
+
+
+
+
+
+/* ---------- Enhanced Admin System ---------- */
+const ADMIN_USER = 'admin', ADMIN_PASS = 'buti2025';
+let liveNotes = JSON.parse(localStorage.getItem('liveNotes')) || {};
+
+// Complete product inventory
+const products = [
+  // Pig Feeds
+  {category: 'Pig Feeds', brand: 'Itau', name: 'Itau Pig Starter', defaultPrice: 195, unit: '50 kg'},
+  {category: 'Pig Feeds', brand: 'Itau', name: 'Itau Pig Grower', defaultPrice: 190, unit: '50 kg'},
+  {category: 'Pig Feeds', brand: 'Itau', name: 'Itau Pig Finisher', defaultPrice: 185, unit: '50 kg'},
+  {category: 'Pig Feeds', brand: 'Itau', name: 'Itau Pig Lactating', defaultPrice: 200, unit: '50 kg'},
+  {category: 'Pig Feeds', brand: 'Nutri', name: 'Nutri Pig Grower', defaultPrice: 190, unit: '50 kg'},
+  {category: 'Pig Feeds', brand: 'Makholo', name: 'Makholo Pig Grower', defaultPrice: 190, unit: '50 kg'},
+  {category: 'Pig Feeds', brand: 'Meadow', name: 'Meadow Pig Grower', defaultPrice: 190, unit: '50 kg'},
+  
+  // Poultry Feeds
+  {category: 'Poultry Feeds', brand: 'Itau', name: 'Itau Poultry Starter Meal', defaultPrice: 150, unit: '50 kg'},
+  {category: 'Poultry Feeds', brand: 'Itau', name: 'Itau Poultry Grower Meal', defaultPrice: 145, unit: '50 kg'},
+  {category: 'Poultry Feeds', brand: 'Itau', name: 'Itau Poultry Finisher Meal', defaultPrice: 140, unit: '50 kg'},
+  {category: 'Poultry Feeds', brand: 'Nutri', name: 'Nutri Poultry Starter Meal', defaultPrice: 150, unit: '50 kg'},
+  {category: 'Poultry Feeds', brand: 'Nutri', name: 'Nutri Poultry Grower Meal', defaultPrice: 145, unit: '50 kg'},
+  {category: 'Poultry Feeds', brand: 'Nutri', name: 'Nutri Poultry Finisher Meal', defaultPrice: 140, unit: '50 kg'},
+  {category: 'Poultry Feeds', brand: 'Makholo', name: 'Makholo Poultry Starter Meal', defaultPrice: 150, unit: '50 kg'},
+  {category: 'Poultry Feeds', brand: 'Makholo', name: 'Makholo Poultry Grower Meal', defaultPrice: 145, unit: '50 kg'},
+  {category: 'Poultry Feeds', brand: 'Makholo', name: 'Makholo Poultry Finisher Meal', defaultPrice: 140, unit: '50 kg'},
+  {category: 'Poultry Feeds', brand: 'Meadow', name: 'Meadow Poultry Starter Crumbles', defaultPrice: 150, unit: '50 kg'},
+  {category: 'Poultry Feeds', brand: 'Meadow', name: 'Meadow Poultry Grower Crumbles', defaultPrice: 145, unit: '50 kg'},
+  {category: 'Poultry Feeds', brand: 'Meadow', name: 'Meadow Poultry Finisher Crumbles', defaultPrice: 140, unit: '50 kg'},
+  
+  // Sheep & Goats
+  {category: 'Sheep & Goats', brand: 'Itau', name: 'Itau Sheep Pullets', defaultPrice: 165, unit: '50 kg'},
+  
+  // Cow Feeds
+  {category: 'Cow Feeds', brand: 'Itau', name: 'Itau Dairy Meal', defaultPrice: 210, unit: '50 kg'},
+  
+  // Medication
+  {category: 'Medication', brand: 'Phenix', name: 'Phenix Stress Pac', defaultPrice: 90, unit: 'Ml'}
+];
+
+function toggleLogin(show) {
+  document.getElementById('loginModal').style.display = show ? 'flex' : 'none';
+}
+
+function checkLogin() {
+  const u = document.getElementById('adminUser').value.trim();
+  const p = document.getElementById('adminPass').value.trim();
+  
+  if (u === ADMIN_USER && p === ADMIN_PASS) {
+    toggleLogin(false);
+    localStorage.setItem('adminSession', '1');
+    showAdminPanel();
+  } else {
+    document.getElementById('loginMsg').textContent = 'Invalid credentials';
+  }
+}
+
+function showAdminPanel() 
+
+{
+  document.querySelectorAll('section').forEach(s => s.style.display = 'none');
+  document.getElementById('admin-panel').style.display = 'block';
+  
+  const container = document.getElementById('adminGroups');
+  container.innerHTML = '';
+  
+  // Group products by category
+  const categories = {};
+  products.forEach(product => {
+    if (!categories[product.category]) {
+      categories[product.category] = [];
+    }
+    categories[product.category].push(product);
+  });
+  
+  
+  
+  
+  // Create admin panel for each category
+  Object.keys(categories).forEach(category => {
+    const categoryDiv = document.createElement('div');
+    categoryDiv.className = 'admin-category';
+    categoryDiv.innerHTML = `<h3>${category}</h3>`;
+    
+    const table = document.createElement('table');
+    table.className = 'admin-table';
+    table.innerHTML = `
+      <thead>
+        <tr>
+          <th>Product Name</th>
+          <th>Brand</th>
+          <th>Default Price (LSL)</th>
+          <th>Current Price (LSL)</th>
+          <th>Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${categories[category].map(product => `
+          <tr>
+            <td>${product.name}</td>
+            <td>${product.brand}</td>
+            <td>${product.defaultPrice}</td>
+            <td>
+              <input type="number" min="0" value="${livePrices[product.name] || product.defaultPrice}" 
+                     data-product="${product.name}" data-default="${product.defaultPrice}">
+              ${getPriceChangeIndicator(product.name, product.defaultPrice)}
+            </td>
+            <td>
+              <input type="text" value="${liveNotes[product.name] || ''}" 
+                     data-notes="${product.name}" placeholder="Add notes...">
+            </td>
+          </tr>
+        `).join('')}
+      </tbody>
+    `;
+    
+    
+
+
+    categoryDiv.innerHTML = `
+  <h3>${category}</h3>
+  ${categories[category].map(product => `
+    <div class="admin-row">
+      <div class="admin-row-main">
+        <span class="admin-name">${product.name}</span>
+        <span class="admin-brand">${product.brand}</span>
+        <span class="admin-default">${product.defaultPrice} LSL</span>
+        <input type="number" min="0" value="${livePrices[product.name] || product.defaultPrice}" 
+               data-product="${product.name}" data-default="${product.defaultPrice}">
+        ${getPriceChangeIndicator(product.name, product.defaultPrice)}
+      </div>
+      <input class="admin-note" type="text" placeholder="Notes…" 
+             value="${liveNotes[product.name] || ''}" data-notes="${product.name}">
+    </div>
+  `).join('')}
+`;
+
+
+
+    container.appendChild(categoryDiv);
+  });
+}
+
+
+function getPriceChangeIndicator(productName, defaultPrice) {
+  const currentPrice = livePrices[productName];
+  if (!currentPrice || currentPrice == defaultPrice) return '';
+  
+  const change = currentPrice - defaultPrice;
+  const changeClass = change > 0 ? 'price-up' : 'price-down';
+  const changeSymbol = change > 0 ? '↑' : '↓';
+  
+  return `<span class="price-change ${changeClass}">${changeSymbol} ${Math.abs(change)}</span>`;
+}
+
+function saveAdmin() {
+  // Save all price and note changes
+  products.forEach(product => {
+    const priceInput = document.querySelector(`input[data-product="${product.name}"]`);
+    const notesInput = document.querySelector(`input[data-notes="${product.name}"]`);
+    
+    if (priceInput) {
+      const newPrice = parseInt(priceInput.value);
+      if (newPrice && newPrice !== product.defaultPrice) {
+        livePrices[product.name] = newPrice;
+      } else {
+        delete livePrices[product.name];
+      }
+    }
+    
+    if (notesInput) {
+      const note = notesInput.value.trim();
+      if (note) {
+        liveNotes[product.name] = note;
+      } else {
+        delete liveNotes[product.name];
+      }
+    }
+  });
+  
+  localStorage.setItem('livePrices', JSON.stringify(livePrices));
+  localStorage.setItem('liveNotes', JSON.stringify(liveNotes));
+  
+  alert('All changes saved successfully!');
+  updateProductPrices();
+}
+
+function updateProductPrices() {
+  // Update prices on the main product pages
+  document.querySelectorAll('.feed-card').forEach(card => {
+    const input = card.querySelector('.qty');
+    if (input) {
+      const productName = input.dataset.name;
+      const priceElement = card.querySelector('.price');
+      
+      if (priceElement && productName && livePrices[productName]) {
+        const unit = priceElement.textContent.split(' ').slice(1).join(' ');
+        priceElement.textContent = `${livePrices[productName]} ${unit}`;
+        input.dataset.price = livePrices[productName];
+      }
+    }
+  });
+}
+
+function filterProducts() {
+  const searchTerm = document.getElementById('adminSearch').value.toLowerCase();
+  const rows = document.querySelectorAll('.admin-table tbody tr');
+  
+  rows.forEach(row => {
+    const productName = row.cells[0].textContent.toLowerCase();
+    const brand = row.cells[1].textContent.toLowerCase();
+    
+    if (productName.includes(searchTerm) || brand.includes(searchTerm)) {
+      row.style.display = '';
+    } else {
+      row.style.display = 'none';
+    }
+  });
+}
+
+function exportPrices() {
+  const data = {
+    livePrices,
+    liveNotes,
+    exportDate: new Date().toISOString()
+  };
+  
+  const blob = new Blob([JSON.stringify(data, null, 2)], {type: 'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'buti-farm-prices-export.json';
+  a.click();
+}
+
+function logoutAdmin() {
+  localStorage.removeItem('adminSession');
+  location.reload();
+}
+
+// Admin panel access
+document.querySelector('a[href="#admin"]').addEventListener('click', e => {
+  e.preventDefault();
+  if (localStorage.getItem('adminSession') === '1') {
+    showAdminPanel();
+  } else {
+    toggleLogin(true);
+  }
+});
+
+// Close login modal when clicking outside
+document.getElementById('loginModal').addEventListener('click', e => {
+  if (e.target.id === 'loginModal') toggleLogin(false);
+});
+
+
+
+
+/* --- simple slider --- */
+const wrap = document.querySelector('.slide-wrapper');
+const track = document.querySelector('.slides');
+const imgs = track.querySelectorAll('img');
+let idx = 0;
+
+function go(i){
+  idx = (i + imgs.length) % imgs.length;
+  track.style.transform = `translateX(-${idx*100}%)`;
+}
+function next(){go(idx+1);}
+function prev(){go(idx-1);}
+
+wrap.querySelector('.next').addEventListener('click', next);
+wrap.querySelector('.prev').addEventListener('click', prev);
+
+/* auto-slide every 4 s */
+let timer = setInterval(next,4000);
+wrap.addEventListener('mouseenter',()=>clearInterval(timer));
+wrap.addEventListener('mouseleave',()=>timer=setInterval(next,4000));
+
+/* swipe support for phones */
+let touchX = 0;
+wrap.addEventListener('touchstart',e=>touchX=e.touches[0].clientX);
+wrap.addEventListener('touchend',e=>{
+  const dx = e.changedTouches[0].clientX - touchX;
+  Math.abs(dx)>50 && (dx>0? prev(): next());
+});
+
+
+
+
+
+</script>
+
+
+<script>
+/* ---------- Live-price synchronisation ---------- */
+(function applyLivePrices() {
+  const livePrices = JSON.parse(localStorage.getItem('livePrices')) || {};
+  
+  /* 1. Update the visible price label */
+  document.querySelectorAll('.feed-card .price').forEach(el => {
+    const card   = el.closest('.feed-card');
+    const input  = card.querySelector('.qty');
+    if (!input) return;
+
+    const productName = input.dataset.name;
+    const newPrice    = livePrices[productName];
+    if (newPrice !== undefined) {
+      el.textContent = `${newPrice} LSL / ${input.dataset.unit || '50 kg'}`;
+    }
+  });
+
+  /* 2. Update the hidden data-price attribute used by the cart */
+  document.querySelectorAll('.feed-card .qty').forEach(input => {
+    const productName = input.dataset.name;
+    if (livePrices[productName] !== undefined) {
+      input.dataset.price = livePrices[productName];
+    }
+  });
+})();
+</script>
+
+
+
+
+
+</body>
+</html>

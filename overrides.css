@@ -1,0 +1,12 @@
+/* ========== OVERRIDE: uniform images ========== */
+/* skip the logo (class="logo") and still honour any .card img rule */
+img:not(.logo):not([alt*="logo"]) {
+  width: 100%;
+  max-width: 260px;   /* identical width everywhere */
+  aspect-ratio: 4 / 3;/* identical shape everywhere */
+  object-fit:center;  /* crop without squashing */
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0,0,0,.12);
+}
+
+
